@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisma · Estúdio de Arquitetura & Urbanismo | Projeto urbanístico e humanização 3D</title>
+<meta name="description" content="Projeto urbanístico de loteamentos e condomínios e humanização 3D de projetos existentes. Atendimento em qualquer município do Brasil. Sete Lagoas, MG.">
+<meta property="og:title" content="Prisma · Estúdio de Arquitetura & Urbanismo">
+<meta property="og:description" content="Do terreno ao projeto pronto para vender. Projeto urbanístico e humanização 3D em todo o Brasil.">
+<meta property="og:image" content="imagens/modelo2-humanizado.webp">
+<link rel="icon" href="imagens/logo-prisma-simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0B0B0B; --card:#171717; --ouro:#C8A97E; --areia:#EFECE6; --texto:#D8D4CC; --suave:#B5B0A6; --terracota:#A85A42; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--texto); font-family:'DM Sans', Arial, sans-serif; font-size:18px; line-height:1.6; }
+img { max-width:100%; display:block; }
+a { color:inherit; }
+.wrap { width:min(1200px, 92%); margin:0 auto; }
+h1, h2 { font-family:'Cormorant Garamond', Georgia, serif; font-weight:600; color:var(--areia); line-height:1.05; margin:0 0 20px; }
+h1 { font-size:clamp(40px, 6vw, 76px); }
+h2 { font-size:clamp(32px, 4.4vw, 54px); }
+h3 { font-size:20px; color:var(--areia); margin:0 0 8px; line-height:1.3; }
+p { margin:0 0 12px; }
+.eyebrow { font-size:13px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--ouro); margin-bottom:14px; }
+.lead { font-size:20px; color:var(--suave); max-width:760px; }
+section { padding:96px 0; }
+section + section { border-top:1px solid #1d1d1d; }
+
+/* topo */
+header { position:sticky; top:0; z-index:10; background:rgba(11,11,11,.92); backdrop-filter:blur(6px); border-bottom:1px solid #1d1d1d; }
+.top { display:flex; align-items:center; justify-content:space-between; height:76px; }
+.marca { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.marca img { height:44px; width:auto; }
+.marca b { display:block; font-weight:500; letter-spacing:.18em; color:var(--areia); font-size:22px; line-height:1; }
+.marca small { display:block; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ouro); margin-top:4px; }
+nav { display:flex; gap:28px; align-items:center; font-size:15px; }
+nav a { text-decoration:none; color:var(--suave); }
+nav a:hover { color:var(--areia); }
+.btn { display:inline-block; background:var(--ouro); color:#0B0B0B !important; font-weight:700; text-decoration:none; padding:14px 26px; letter-spacing:.04em; }
+.btn:hover { background:#d8bc93; }
+.btn.linha { background:transparent; color:var(--ouro) !important; border:2px solid var(--ouro); }
+@media (max-width:860px){ nav a:not(.btn){ display:none; } .marca small{ display:none; } }
+
+/* abertura */
+.hero { padding-top:64px; }
+.antes-depois { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:40px; }
+.antes-depois img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.tag { font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ouro); margin-top:12px; }
+.acoes { display:flex; gap:16px; flex-wrap:wrap; margin-top:28px; }
+
+/* cartões */
+.grid2 { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+.grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+.card { background:var(--card); border-top:3px solid var(--ouro); padding:32px; }
+.card .num { font-family:'Cormorant Garamond', Georgia, serif; font-size:44px; color:var(--ouro); line-height:1; margin-bottom:10px; }
+.card .punch { color:var(--ouro); font-weight:700; margin:12px 0 0; }
+@media (max-width:860px){ .grid2, .grid3, .antes-depois { grid-template-columns:1fr; } }
+
+/* serviço 1 */
+.servico { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:start; }
+.passos { list-style:none; padding:0; margin:28px 0 0; counter-reset:p; }
+.passos li { counter-increment:p; display:grid; grid-template-columns:44px 1fr; gap:8px 16px; padding:14px 0; border-bottom:1px solid #1d1d1d; }
+.passos li::before { content:counter(p); font-family:'Cormorant Garamond', Georgia, serif; font-size:36px; color:var(--ouro); line-height:1; grid-row:span 2; }
+.passos li b { color:var(--areia); }
+.passos li span { color:var(--suave); font-size:16px; }
+.passos li:last-child b { color:var(--ouro); }
+.planta { background:#fff; outline:2px solid var(--ouro); outline-offset:8px; }
+.nota { font-size:15px; color:var(--suave); margin-top:20px; }
+@media (max-width:860px){ .servico { grid-template-columns:1fr; } }
+
+/* técnico ao comercial */
+.evolucao { display:flex; align-items:flex-end; gap:18px; margin-top:40px; }
+.evolucao figure { margin:0; }
+.evolucao img { width:100%; object-fit:cover; }
+.evolucao figcaption { font-size:15px; color:var(--suave); }
+.evolucao .tag { margin-top:10px; }
+.barra { display:flex; align-items:center; gap:16px; margin-top:24px; font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.barra i { flex:1; height:2px; background:var(--ouro); }
+@media (max-width:860px){ .evolucao { flex-direction:column; align-items:stretch; } .evolucao figure { flex:1 !important; } .evolucao img { height:auto !important; aspect-ratio:16/10; } }
+
+/* para quem */
+.linhas { display:flex; flex-direction:column; gap:14px; }
+.linha { display:grid; grid-template-columns:320px 1fr; gap:24px; align-items:center; background:var(--card); border-left:3px solid var(--ouro); padding:26px 32px; }
+.linha h3 { font-family:'Cormorant Garamond', Georgia, serif; font-size:30px; color:var(--ouro); font-weight:600; margin:0; }
+@media (max-width:860px){ .linha { grid-template-columns:1fr; } }
+
+/* contato */
+.contato { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.contato img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.canais p { font-size:20px; color:var(--areia); }
+.canais a { text-decoration:none; border-bottom:1px solid var(--ouro); }
+@media (max-width:860px){ .contato { grid-template-columns:1fr; } }
+
+footer { padding:36px 0; border-top:1px solid #1d1d1d; font-size:14px; color:var(--suave); }
+
+/* botão flutuante do WhatsApp */
+.zap { position:fixed; right:22px; bottom:22px; z-index:20; background:#25D366; color:#fff; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,.4); }
+.zap svg { width:32px; height:32px; fill:#fff; }
+
+/* aparecer ao rolar */
+.surge { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.surge.visto { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){ .surge { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap top">
+<a class="marca" href="#inicio"><img src="imagens/logo-prisma-simbolo.png" alt="Símbolo da Prisma"><span><b>PRISMA</b><small>Estúdio de Arquitetura &amp; Urbanismo</small></span></a>
+<nav>
+<a href="#servicos">Serviços</a>
+<a href="#processo">Como funciona</a>
+<a href="#para-quem">Para quem</a>
+<a class="btn" href="#contato">Orçamento</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="wrap">
+<p class="eyebrow">Projeto urbanístico · Humanização 3D</p>
+<h1>Do terreno ao projeto pronto para vender</h1>
+<p class="lead">Desenvolvemos o projeto urbanístico do seu loteamento ou condomínio e transformamos a planta técnica em imagens que encantam. Atendimento em qualquer município do Brasil.</p>
+<div class="acoes">
+<a class="btn" href="https://wa.me/5531983603630?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Prisma%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+<a class="btn linha" href="#servicos">Conhecer os serviços</a>
+</div>
+<div class="antes-depois">
+<figure style="margin:0"><img src="imagens/modelo2-terreno-hoje-aerea.jpg" alt="Vista aérea do terreno como é hoje, com o perímetro marcado, ao lado de um bairro e de uma avenida"><p class="tag">Hoje</p></figure>
+<figure style="margin:0"><img src="imagens/modelo2-humanizado.webp" alt="A mesma área humanizada em 3D, com condomínio, clube, comércio na entrada e vegetação preservada"><p class="tag">Projetado</p></figure>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="eyebrow surge">Por que nos procuram</p>
+<h2 class="surge">O que trava a venda, e o que a Prisma oferece</h2>
+<div class="grid2" style="margin-top:32px">
+<div class="card surge"><p class="num">01</p><h3>A fazenda que perdeu a função</h3><p>Cercada pela cidade, ela deixa de produzir: a lavoura é furtada e o gado adoece com o lixo urbano. O comprador só enxerga uma fazenda improdutiva.</p><p class="punch">Mostre a nova função social da área.</p></div>
+<div class="card surge"><p class="num">02</p><h3>O lote que não encanta</h3><p>A planta técnica em CAD não emociona ninguém. O cliente não entende o que está comprando e adia a decisão.</p><p class="punch">Mostre o bairro pronto, de dia e de noite.</p></div>
+<div class="card surge"><p class="num">03</p><h3>Atendimento em todo o território nacional</h3><p>Projeto urbanístico e humanização para qualquer município do Brasil. O trabalho é feito a distância, a partir da base cartográfica do terreno.</p><p class="punch">O seu projeto, onde a área estiver.</p></div>
+<div class="card surge"><p class="num">04</p><h3>Equipe sólida, técnica e jurídica</h3><p>Profissionais técnicos e jurídicos para atender todas as soluções oferecidas, do projeto urbanístico à humanização.</p><p class="punch">Segurança em cada etapa.</p></div>
+</div>
+</div>
+</section>
+
+<section id="servicos">
+<div class="wrap servico" id="processo">
+<div class="surge">
+<p class="eyebrow">Serviço 1</p>
+<h2>Projeto urbanístico</h2>
+<p class="lead">A partir da base cartográfica enviada, desenvolvemos o seu projeto urbanístico, atendendo todas as normas exigidas.</p>
+<ol class="passos">
+<li><b>Você entra em contato</b><span>Pelo WhatsApp ou e-mail.</span></li>
+<li><b>Primeira reunião</b><span>Conversamos sobre a área e sobre o que você imagina para ela.</span></li>
+<li><b>Você decide</b><span>O que o projeto vai ter: lotes, lazer, áreas verdes e comércio.</span></li>
+<li><b>Você envia o material</b><span>Planta planialtimétrica georreferenciada e documentos do imóvel.</span></li>
+<li><b>Entregamos o seu sonho realizado</b><span>O projeto pronto, com 2 a 3 rodadas de revisão.</span></li>
+</ol>
+<p class="nota">Sem as normas do município? Fazemos a pesquisa de uso e ocupação do solo, com orçamento à parte.</p>
+</div>
+<img class="planta surge" src="imagens/modelo3-planta-cad.jpg" alt="Planta urbanística em CAD de um loteamento, com lotes, ruas, rotatórias e áreas verdes">
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="eyebrow surge">Do técnico ao comercial</p>
+<h2 class="surge">A técnica que vira desejo</h2>
+<p class="lead surge">Cada linha do projeto ganha luz, cor e vida, até virar a imagem que convence o comprador.</p>
+<div class="evolucao">
+<figure class="surge" style="flex:1"><img style="height:170px" src="imagens/modelo3-localizacao.jpg" alt="Imagem de satélite da área com o perímetro do terreno"><p class="tag">1 · O terreno</p><figcaption>Como a área é hoje.</figcaption></figure>
+<figure class="surge" style="flex:1.2"><img style="height:215px; background:#fff; object-fit:contain" src="imagens/modelo3-planta-cad.jpg" alt="Planta técnica do loteamento"><p class="tag">2 · O traço</p><figcaption>A planta técnica, dentro da lei.</figcaption></figure>
+<figure class="surge" style="flex:1.45"><img style="height:260px" src="imagens/modelo3-aerea-noite.webp" alt="O loteamento à noite, com as ruas iluminadas"><p class="tag">3 · A luz</p><figcaption>O bairro ganha vida.</figcaption></figure>
+<figure class="surge" style="flex:1.75"><img style="height:315px; outline:2px solid var(--ouro); outline-offset:5px" src="imagens/modelo3-estande-simulacao.webp" alt="Simulação de estande com a maquete do loteamento"><p class="tag">4 · O desejo</p><figcaption>A imagem que encanta quem compra (simulação).</figcaption></figure>
+</div>
+<div class="barra"><span style="color:var(--suave)">Técnico</span><i></i><span style="color:var(--ouro)">Comercial ›</span></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="eyebrow surge">Serviço 2</p>
+<h2 class="surge">Humanização de projeto existente</h2>
+<p class="lead surge">O projeto já está pronto em CAD? Transformamos a planta técnica em imagens que o comprador entende e deseja.</p>
+<div class="antes-depois">
+<figure class="surge" style="margin:0"><img src="imagens/modelo4-aerea-por-do-sol.jpg" alt="Vista aérea ao pôr do sol de um condomínio de lotes com rua em anel e portaria"><p class="tag">Pôr do sol</p></figure>
+<figure class="surge" style="margin:0"><img src="imagens/modelo4-aerea-noite.jpg" alt="O mesmo condomínio à noite, com as ruas iluminadas"><p class="tag">Noite</p></figure>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2 class="surge">Por que a Prisma</h2>
+<div class="grid3" style="margin-top:32px">
+<div class="card surge"><h3>Urbanismo, não só ilustração</h3><p>O 3D segue o projeto aprovado. O comprador vê o que vai existir de verdade, sem promessa que a lei não permite.</p></div>
+<div class="card surge"><h3>Visão completa do terreno</h3><p>Arquitetura e urbanismo, meio ambiente e agrimensura na mesma equipe. O projeto preserva a vegetação nativa: não desmatamos para lotear.</p></div>
+<div class="card surge"><h3>Responsabilidade técnica e jurídica</h3><p>Cada projeto tem responsável técnico habilitado e apoio jurídico, para que o seu empreendimento siga seguro do primeiro traço à aprovação.</p><p class="punch">Segurança para você e para quem compra.</p></div>
+</div>
+</div>
+</section>
+
+<section id="para-quem">
+<div class="wrap">
+<p class="eyebrow surge">Para quem é a Prisma</p>
+<h2 class="surge">Um parceiro para cada etapa do negócio</h2>
+<div class="linhas" style="margin-top:32px">
+<div class="linha surge"><h3>Engenheiros e arquitetos</h3><p style="margin:0">Terceirize o projeto urbanístico ou a humanização dos seus loteamentos, com responsável técnico e dentro das normas.</p></div>
+<div class="linha surge"><h3>Imobiliárias e corretores</h3><p style="margin:0">Capte áreas mostrando o que elas podem virar e acelere a venda de lançamentos com imagens humanizadas.</p></div>
+<div class="linha surge"><h3>Proprietários e público geral</h3><p style="margin:0">Descubra o que a sua área pode se tornar e devolva a ela uma função social.</p></div>
+</div>
+</div>
+</section>
+
+<section id="contato">
+<div class="wrap contato">
+<div class="surge">
+<p class="eyebrow">Contato</p>
+<h2>Qual área vamos transformar juntos?</h2>
+<p class="lead">Faça um orçamento sem compromisso.</p>
+<div class="canais" style="margin-top:24px">
+<p>WhatsApp: <a href="https://wa.me/5531983603630?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Prisma%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">(31) 98360-3630</a></p>
+<p>E-mail: <a href="mailto:urbanismoprisma@gmail.com">urbanismoprisma@gmail.com</a></p>
+</div>
+<div class="acoes"><a class="btn" href="https://wa.me/5531983603630?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Prisma%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+</div>
+<img class="surge" src="imagens/modelo4-aerea-noite.jpg" alt="Condomínio de lotes iluminado à noite">
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">Prisma · Estúdio de Arquitetura &amp; Urbanismo · Laudo Luiz, arquiteto e urbanista, diretor técnico · CAU A258750-5 · Sete Lagoas, MG · atendimento em qualquer município do Brasil</div>
+</footer>
+
+<a class="zap" href="https://wa.me/5531983603630?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Prisma%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+var obs = new IntersectionObserver(function (itens) {
+  itens.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('visto'); obs.unobserve(i.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.surge').forEach(function (el) { obs.observe(el); });
+</script>
+</body>
+</html>
